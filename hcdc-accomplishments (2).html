@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brenna & Co — House Vault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF8F4;
+      --warm-white: #FFFFFF;
+      --ink: #1C1915;
+      --ink-mid: #4A4540;
+      --ink-light: #8C877F;
+      --ink-faint: #C8C3BB;
+      --border: rgba(28,25,21,0.1);
+      --border-mid: rgba(28,25,21,0.18);
+      --accent: #B8975A;
+      --accent-light: #F0E8D6;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .vault-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 0.5px solid var(--border-mid);
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .month-pill {
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+    .reset-btn {
+      background: transparent;
+      border: 0.5px solid var(--border-mid);
+      border-radius: var(--radius-sm);
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--ink-light);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s;
+    }
+    .reset-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* METRICS */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 600px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+    .metric-card {
+      background: var(--warm-white);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+    }
+    .metric-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-light);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .metric-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .metric-sub {
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin-top: 4px;
+    }
+
+    /* WORKBOOK LINK */
+    .workbook-wrap {
+      margin-bottom: 2rem;
+    }
+    .workbook-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--warm-white);
+      border: 0.5px solid var(--border-mid);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .workbook-link:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 16px rgba(184,151,90,0.10);
+    }
+    .workbook-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .workbook-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .workbook-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .workbook-cta {
+      font-size: 11px;
+      color: var(--ink-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .workbook-cta::after {
+      content: '→';
+      color: var(--accent);
+      transition: transform 0.15s;
+    }
+    .workbook-link:hover .workbook-cta::after {
+      transform: translateX(3px);
+    }
+
+    /* FOOTER */
+    .vault-footer {
+      border-top: 0.5px solid var(--border);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-updated {
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--ink-light);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 600px) {
+      .workbook-link { flex-direction: column; align-items: flex-start; }
+      .workbook-cta { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="vault-header">
+      <div class="brand-block">
+        <div class="brand-eyebrow">Brenna &amp; Co</div>
+        <div class="brand-title">House Vault</div>
+      </div>
+      <div class="header-right">
+        <span class="month-pill" id="month-label"></span>
+        <button class="reset-btn" onclick="location.reload()">Reset month</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Hours Worked</div>
+        <div class="metric-value">100</div>
+        <div class="metric-sub">this month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Suite Residency Monthly Rate</div>
+        <div class="metric-value">$4,500</div>
+        <div class="metric-sub">this month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Additional Value of Service</div>
+        <div class="metric-value">$22,500</div>
+        <div class="metric-sub">this month</div>
+      </div>
+    </div>
+
+    <div class="workbook-wrap">
+      <a
+        class="workbook-link"
+        href="https://docs.google.com/spreadsheets/d/1bf9jWnozorRmnB1loCKYYSUqZyPh1trz/edit?usp=sharing&ouid=105034875939754291491&rtpof=true&sd=true"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="workbook-left">
+          <div class="workbook-eyebrow">Linked workbook</div>
+          <div class="workbook-title">HCDC Monthly Objectives Tracking &amp; Accomplishments</div>
+        </div>
+        <div class="workbook-cta">Open the shared Google Sheet in a new tab</div>
+      </a>
+    </div>
+
+    <div class="vault-footer">
+      <span class="footer-updated" id="footer-updated"></span>
+      <span class="footer-brand">Brenna &amp; Co</span>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('month-label').textContent = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    const updated = new Date().toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    document.getElementById('footer-updated').textContent = 'Last updated ' + updated;
+  </script>
+</body>
+</html>
